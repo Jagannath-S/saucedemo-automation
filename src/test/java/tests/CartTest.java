@@ -9,16 +9,19 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import pages.LoginPage;
+import pages.ProductsPage;
 
 public class CartTest {
 
     WebDriver driver;
     LoginPage loginPage;
+    ProductsPage productsPage;
 
     @BeforeMethod
     public void setUp() {
         driver = new ChromeDriver();
         loginPage = new LoginPage(driver);
+        productsPage = new ProductsPage(driver);
     }
 
     @Test
@@ -28,10 +31,10 @@ public class CartTest {
         loginPage.login("standard_user", "secret_sauce");
 
         // 2. Add Sauce Labs Backpack to the cart
-        driver.findElement(By.id("add-to-cart-sauce-labs-backpack")).click();
+        productsPage.addBackpackToCart();
 
         // 3. Check that the cart badge shows 1
-        Assert.assertEquals(driver.findElement(By.cssSelector("[data-test='shopping-cart-badge']")).getText(), "1");
+        Assert.assertEquals(productsPage.getCartBadgeText(), "1");
 
     }
 
@@ -42,10 +45,10 @@ public class CartTest {
         loginPage.login("standard_user", "secret_sauce");
 
         // 2. Add Sauce Labs Backpack to the cart
-        driver.findElement(By.id("add-to-cart-sauce-labs-backpack")).click();
+        productsPage.addBackpackToCart();
 
         // 3. Open the cart
-        driver.findElement(By.cssSelector("[data-test='shopping-cart-link']")).click();
+        productsPage.openCart();
 
         // 4. Check that the product name is Sauce Labs Backpack
         String itemName = driver
