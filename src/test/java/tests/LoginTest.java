@@ -53,6 +53,25 @@ public class LoginTest {
         // 5. Check the error message
         String actualError = driver.findElement(By.cssSelector("[data-test='error']")).getText();
         Assert.assertEquals(actualError, "Epic sadface: Username and password do not match any user in this service");
+    }
+
+    @Test
+    public void lockedOutUserSeesError() {
+        // 1. Open https://www.saucedemo.com/
+        driver.get("https://www.saucedemo.com/");
+
+        // 2. Type locked_out_user in the username field
+        driver.findElement(By.id("user-name")).sendKeys("locked_out_user");
+
+        // 3. Type the correct password
+        driver.findElement(By.id("password")).sendKeys("secret_sauce");
+
+        // 4. Click the Login button
+        driver.findElement(By.id("login-button")).click();
+
+        // 5. Check the locked out user message
+        String actualError = driver.findElement(By.cssSelector("[data-test='error']")).getText();
+        Assert.assertEquals(actualError, "Epic sadface: Sorry, this user has been locked out.");
 
     }
 
